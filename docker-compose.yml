@@ -1,0 +1,27 @@
+services:
+  # Développement : http://localhost:3000 (rechargement à chaud)
+  web:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "3000:3000"
+    environment:
+      # Nécessaire pour détecter les changements de fichiers depuis Windows.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+  # Production locale : docker compose --profile prod up --build prod
+  # → http://localhost:8080, identique au serveur déployé sur o2switch.
+  prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: runner
+    ports:
+      - "8080:3000"
+    restart: unless-stopped
