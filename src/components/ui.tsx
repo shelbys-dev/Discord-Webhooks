@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 
 export type Update<T> = (fn: (draft: T) => void) => void;
@@ -257,7 +257,10 @@ export function Collapsible({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className={`card level-${level}${open ? " open" : ""}`} style={accent ? { borderLeftColor: accent } : undefined}>
+    <section
+      className={`card level-${level}${open ? " open" : ""}${accent ? " has-accent" : ""}`}
+      style={accent ? ({ "--accent": accent } as CSSProperties) : undefined}
+    >
       <header className="card-head">
         <button type="button" className="card-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
           <span className="chevron">

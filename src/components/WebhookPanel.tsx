@@ -32,6 +32,16 @@ export function WebhookPanel({
 
   return (
     <section className="card level-1 open webhook-card">
+      <header className="panel-head">
+        <span className="icon-chip" aria-hidden="true">
+          <Icon name="link" />
+        </span>
+        <h2 className="panel-title">{t("webhook.title")}</h2>
+        {info.state === "ok" && <span className="status-pill ok">{t("webhook.connected")}</span>}
+        {info.state === "loading" && <span className="status-pill">{t("webhook.checking")}</span>}
+        {info.state === "invalid" && <span className="status-pill bad">{t("webhook.invalidShort")}</span>}
+        {info.state === "error" && <span className="status-pill bad">{t("webhook.notFoundShort")}</span>}
+      </header>
       <div className="card-body">
         <div className="field">
           <div className="field-head">

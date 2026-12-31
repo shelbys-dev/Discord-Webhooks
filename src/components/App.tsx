@@ -208,14 +208,14 @@ function Editor() {
             <p className="brand-tagline">{t("app.tagline")}</p>
           </div>
         </div>
-        <div className="topbar-actions">
+        <div className="topbar-actions topbar-group">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setJsonOpen(true)}>
             {"{ }"} {t("header.json")}
           </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={share}>
             <Icon name="link" /> {t("header.share")}
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={resetAll}>
+          <button type="button" className="btn btn-danger-ghost btn-sm" onClick={resetAll}>
             <Icon name="trash" /> {t("header.reset")}
           </button>
           {langSelect}
@@ -273,6 +273,11 @@ function Editor() {
         </div>
 
         <div className={`pane preview-pane${tab === "preview" ? " show" : ""}`} aria-label={t("tabs.preview")}>
+          <header className="preview-head">
+            <Icon name="eye" />
+            <span className="preview-title">{webhookInfo?.name ?? t("tabs.preview")}</span>
+            <span className="status-pill">{t("preview.live")}</span>
+          </header>
           <div className="dc-chat">
             {ws.messages.map((m, i) => (
               <MessagePreview key={m.id} message={m} webhook={webhookInfo} first={i === 0} />
